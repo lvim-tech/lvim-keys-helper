@@ -27,7 +27,7 @@ local state = { buf = nil, win = nil, items = nil, title = nil, page = 1, pages 
 --- at the border source rather than migrating onto `surface.open`. The config value is the chassis' PADDED
 --- representation (empty corners between " " edges), which `nvim_open_win` rejects directly — so it is run
 --- through `lvim-ui.util.resolve_border` (the same normalizer the chassis uses: it fills each empty
---- corner that sits between two non-empty edges). Falls back to the canonical full " " ring when lvim-utils is
+--- corner that sits between two non-empty edges). Falls back to the canonical full " " ring when lvim-ui is
 --- absent.
 ---@return string|string[]
 local function frame_border()
@@ -37,7 +37,7 @@ local function frame_border()
         -- cheatsheet's breadcrumb TITLE + legend FOOTER (which ride the border) keep rendering on a borderless UI.
         return util.chrome_border()
     end
-    return { " ", " ", " ", " ", " ", " ", " ", " " } -- standalone fallback (lvim-utils absent)
+    return { " ", " ", " ", " ", " ", " ", " ", " " } -- fallback (lvim-ui absent)
 end
 
 --- Truncate `s` to `w` DISPLAY cells, adding an ellipsis when it overflows. Shrinks by whole

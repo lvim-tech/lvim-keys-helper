@@ -1,4 +1,4 @@
-*lvim-keys-helper.txt*            A self-contained key-hint panel for Neovim
+*lvim-keys-helper.txt*            A key-hint panel for Neovim
 
 ==============================================================================
 CONTENTS                                              *lvim-keys-helper*
@@ -32,6 +32,9 @@ triggers there and removes any it already had (restoring shadowed maps). This
 is the public seam `lvim-utils.dock` uses so its buffer-local <Leader> owner is
 never shadowed by a leader trigger. Clear the flag (set it to nil) to resume
 normal behaviour.
+
+Requires Neovim >= 0.12 and lvim-utils. Optional: lvim-ui (the shared panel
+border), sqlite.lua (usage statistics; JSON without it).
 
 ==============================================================================
 2. SETUP                                        *lvim-keys-helper-setup*

@@ -114,11 +114,19 @@ function M.check()
     if ok_utils and ok_colors and type(colors.blend) == "function" then
         health.ok("lvim-utils found (palette + merge)")
     else
-        health.warn("lvim-utils not found — falling back to plain highlight links and tbl_deep_extend")
+        health.error("lvim-utils not found — lvim-keys-helper requires it")
+    end
+
+    if not pcall(require, "lvim-ui.util") then
+        health.info("lvim-ui not found — the panel uses a plain border ring, not the shared one (optional)")
     end
 
     -- Conflicting prefix-hint plugins — the headline check for a which-key replacement.
     check_rivals(health)
+
+    if not (ok_utils and ok_colors) then
+        return
+    end
 
     local ok_kh, kh = pcall(require, "lvim-keys-helper")
     if not ok_kh then

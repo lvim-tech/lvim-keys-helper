@@ -1,6 +1,6 @@
 # lvim-keys-helper
 
-A self-contained key-hint panel for Neovim, built on the lvim-tech ecosystem (uses
+A key-hint panel for Neovim, built on the lvim-tech ecosystem (uses
 `lvim-utils` for its palette/merge).
 
 Trigger keys are **auto-detected** per buffer: the first keystroke of every multi-key
@@ -42,6 +42,8 @@ Everything that matters is switchable **live, without a restart**:
 ## Installation
 
 Requires Neovim >= 0.12 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette / merge helpers).
+Optional: [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the panel follows the shared border) and
+[sqlite.lua](https://github.com/kkharji/sqlite.lua) (usage statistics; JSON without it).
 
 ### lvim-installer (recommended)
 
@@ -62,6 +64,8 @@ vim.pack.add({
 })
 require("lvim-keys-helper").setup({})
 ```
+
+lvim-pack installs the required plugins by itself (from `lua/lvim-keys-helper/pack.lua`); with any other manager list them as above.
 
 ## Styles
 
