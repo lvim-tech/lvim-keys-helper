@@ -3,10 +3,11 @@
 ---@module "lvim-keys-helper.pack"
 
 return {
-    requires = {},
+    requires = {
+        "lvim-tech/lvim-utils",
+    },
     optional = {
         "lvim-tech/lvim-ui",
-        "lvim-tech/lvim-utils",
         "kkharji/sqlite.lua",
     },
 }

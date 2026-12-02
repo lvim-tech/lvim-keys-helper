@@ -35,7 +35,7 @@ local keymaps = require("lvim-keys-helper.keymaps")
 local ui = require("lvim-keys-helper.ui")
 local stats = require("lvim-keys-helper.stats")
 
-local ok_utils, utils = pcall(require, "lvim-utils.utils")
+local utils = require("lvim-utils.utils")
 
 local M = {}
 
@@ -766,30 +766,11 @@ local DEFAULT_PALETTE = { "blue", "green", "red", "purple", "cyan", "orange", "y
 --- Build the panel highlight groups from the lvim-utils palette: each badge slot is a
 --- ` key ` button (strong tint bg, bold) + a ` desc ` text area (light tint bg), exactly
 --- like the :Messages pager's badge buttons — just cycled across colours for variety.
---- Group rows use an italic variant of the text area. Falls back to plain links when the
---- palette is unavailable.
+--- Group rows use an italic variant of the text area.
 ---@return nil
 local function set_highlights()
     local palette = (type(config.palette) == "table" and #config.palette > 0) and config.palette or DEFAULT_PALETTE
-    local ok, colors = pcall(require, "lvim-utils.colors")
-    if not ok or type(colors.blend) ~= "function" then
-        local links = {
-            LvimKeysHelperNormal = "NormalFloat",
-            LvimKeysHelperBorder = "FloatBorder",
-            LvimKeysHelperFooter = "Comment",
-            LvimKeysHelperFooterKey = "Special",
-        }
-        for i = 1, #palette do
-            links["LvimKeysHelperBadge" .. i] = "Identifier"
-            links["LvimKeysHelperText" .. i] = "Normal"
-            links["LvimKeysHelperGroup" .. i] = "Comment"
-        end
-        for name, target in pairs(links) do
-            vim.api.nvim_set_hl(0, name, { link = target, default = true })
-        end
-        return
-    end
-    local c = colors
+    local c = require("lvim-utils.colors")
     -- One uniform background for the whole panel — config.colors.bg (default: the DARK
     -- variant of the palette bg, matching the colorscheme's float bg), used as the panel
     -- body, the border and the base every accent tint is blended toward. Never
@@ -970,14 +951,7 @@ end
 ---@param opts? LvimKeysHelperConfig
 ---@return nil
 function M.setup(opts)
-    if ok_utils and utils.merge then
-        utils.merge(config, opts or {})
-    elseif opts then
-        local merged = vim.tbl_deep_extend("force", config, opts)
-        for k, v in pairs(merged) do
-            config[k] = v
-        end
-    end
+    utils.merge(config, opts or {})
     define_group_keys()
     keymaps.invalidate() -- config (groups/ignore/presets) may have changed
     set_highlights()
@@ -986,9 +960,7 @@ function M.setup(opts)
         return
     end
     registered = true
-    pcall(function()
-        require("lvim-utils.colors").on_change(set_highlights)
-    end)
+    require("lvim-utils.colors").on_change(set_highlights)
     local grp = vim.api.nvim_create_augroup("lvim_keys_helper", { clear = true })
     -- The buffer (and thus its mappings) changed → refresh the cache and recompute the
     -- auto-detected trigger prefixes for the new buffer. Scheduled so it never blocks.
