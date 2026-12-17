@@ -33,7 +33,7 @@ is the public seam `lvim-utils.dock` uses so its buffer-local <Leader> owner is
 never shadowed by a leader trigger. Clear the flag (set it to nil) to resume
 normal behaviour.
 
-Requires Neovim >= 0.12 and lvim-utils. Optional: lvim-ui (the shared panel
+Requires Neovim >= 0.13 and lvim-utils. Optional: lvim-ui (the shared panel
 border), sqlite.lua (usage statistics; JSON without it).
 
 ==============================================================================

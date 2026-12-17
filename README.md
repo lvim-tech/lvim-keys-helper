@@ -41,7 +41,7 @@ Everything that matters is switchable **live, without a restart**:
 
 ## Installation
 
-Requires Neovim >= 0.12 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette / merge helpers).
+Requires Neovim >= 0.13 and [lvim-utils](https://github.com/lvim-tech/lvim-utils) (palette / merge helpers).
 Optional: [lvim-ui](https://github.com/lvim-tech/lvim-ui) (the panel follows the shared border) and
 [sqlite.lua](https://github.com/kkharji/sqlite.lua) (usage statistics; JSON without it).
 
